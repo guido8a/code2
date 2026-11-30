@@ -50,9 +50,9 @@ class LoginController {
         }
 
         try {
-            usuarioService.crearUsuario(username, password, nombre, email, ['ROLE_USER'])
-            flash.message = "Usuario creado correctamente. Inicia sesión."
-            redirect(action: 'index')
+            usuarioService.crearUsuario(username, password, nombre, email, ['Usuario'])
+            flash.message = "Usuario creado correctamente"
+            redirect(controller:'usuario', action: 'list')
         } catch (Exception e) {
             log.error("Error al registrar usuario", e)
             flash.error = "Error al crear usuario: ${e.message}"

@@ -19,11 +19,11 @@
                     style="margin-right: 2px;">
                 <i class="bi bi-file-earmark-text"></i> Artículos
             </g:link>
-%{--            <g:link controller="descarga" action="list"--}%
-%{--                    class="btn ${controllerName == 'descarga' ? 'btn-primary' : 'btn-outline-primary'}"--}%
-%{--                    style="margin-right: 2px;">--}%
-%{--                <i class="bi bi-download"></i> Descargas--}%
-%{--            </g:link>--}%
+            <g:link controller="usuario" action="list"
+                    class="btn ${controllerName == 'usuario' ? 'btn-primary' : 'btn-outline-primary'}"
+                    style="margin-right: 2px;">
+                <i class="bi bi-person"></i> Usuarios
+            </g:link>
         </div>
     </div>
 </div>

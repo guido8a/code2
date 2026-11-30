@@ -35,6 +35,8 @@ class SecurityConfig {
                                     '/',      // index
                                     '/articulo/articulo/**',
                                     '/articulo/servicio/**',
+                                    '/articulo/servicio_list',
+                                    '/articulo/producto_list',
                                     '/acerca',
                                     '/registro',
                                     '/perfil',

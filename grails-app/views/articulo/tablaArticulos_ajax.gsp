@@ -41,7 +41,6 @@
                                 NO
                             </span>
                         </g:else>
-
                     </td>
                     <td class="text-center">
                         <div class="btn-group btn-group-sm" role="group">

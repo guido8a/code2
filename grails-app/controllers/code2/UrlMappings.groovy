@@ -46,6 +46,8 @@ class UrlMappings {
         "/acerca"(controller: "articulo", action: "acerca")
         "/articulo/articulo"(controller: "articulo", action: "articulo")
         "/articulo/servicio"(controller: "articulo", action: "servicio")
+        "/articulo/servicio_list"(controller: "articulo", action: "servicio_list")
+        "/articulo/producto_list"(controller: "articulo", action: "producto_list")
         "/perfil"(controller: "perfil", action: "index")
         "/perfil/seleccionar"(controller: "perfil", action: "seleccionar")
 
