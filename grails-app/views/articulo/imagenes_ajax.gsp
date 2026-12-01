@@ -123,6 +123,7 @@
             title: 'Cambiar orden ',
             closeButton: false,
             className: 'modal-sm',
+            maxlength:3,
             value:valor,
             buttons: {
                 confirm: {
@@ -135,7 +136,9 @@
                 }
             },
             callback: function (result) {
-                return  guardarOrden(id, result)
+                if(result){
+                    return  guardarOrden(id, result)
+                }
             }
         });
     }
@@ -165,30 +168,19 @@
         po.modal("hide");
     }
 
-    function validarNum(ev) {
-        /*
-         48-57      -> numeros
-         96-105     -> teclado numerico
-         188        -> , (coma)
-         190        -> . (punto) teclado
-         110        -> . (punto) teclado numerico
-         8          -> backspace
-         46         -> delete
-         9          -> tab
-         37         -> flecha izq
-         39         -> flecha der
-         */
-        return ((ev.keyCode >= 48 && ev.keyCode <= 57) ||
-            (ev.keyCode >= 96 && ev.keyCode <= 105) ||
-            ev.keyCode === 8 || ev.keyCode === 46 || ev.keyCode === 9 ||
-            ev.keyCode === 37 || ev.keyCode === 39);
-    }
-
-
-    $("#dialogoOrden").keydown(function (ev) {
-        return validarNum(ev);
+    //validacion de solo digitos numericos
+    $(document).on('keydown', '.bootbox-input', function(ev) {
+        if (!validarNum(ev)) {
+            ev.preventDefault();
+            return false;
+        }
     });
 
+    function validarNum(ev) {
+        if (ev.key >= '0' && ev.key <= '9') return true;
+        if (['Backspace', 'Delete', 'Tab', 'ArrowLeft', 'ArrowRight', 'Enter'].includes(ev.key)) return true;
+        return false;
+    }
 
 </script>
 

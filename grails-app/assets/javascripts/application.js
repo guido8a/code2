@@ -61,7 +61,6 @@ function resultado(texto, tipo) {
             '<i class="fa fa-3x ' + icono + ' ' + color + '"></i><br>' +
             texto +
             '</p>',
-        closeButton: true
     });
 
     setTimeout(function () {

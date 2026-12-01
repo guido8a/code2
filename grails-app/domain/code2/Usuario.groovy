@@ -50,10 +50,6 @@ class Usuario {
         perfiles joinTable: [name: 'usuarios_perfiles', key: 'usro_id', column: 'perfil_id']
     }
 
-//    def beforeInsert() {
-//        encriptarPassword()
-//    }
-
     def beforeUpdate() {
         if (isDirty('password')) {
             encriptarPassword()

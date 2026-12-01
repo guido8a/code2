@@ -45,6 +45,8 @@ grails:
   # ============ SPRING MULTIPART ============
   spring:
     servlet:
+      session:
+        timeout: 30m
       multipart:
         enabled: true
         max-file-size: 10MB

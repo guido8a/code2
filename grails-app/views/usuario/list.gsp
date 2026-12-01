@@ -41,48 +41,103 @@
 </div>
 
 <script type="text/javascript">
-%{--    var id = null;--}%
+    var ceu;
 
     cargarTablaUsuarios();
 
-    function editarCrearUsuario(){
-        %{--location.href="${createLink(controller: 'login', action: 'registro')}"--}%
+    function editarCrearUsuario(id, nombre) {
+        var titulo = nombre ? ('<i class="fa fa-edit text-bg-success"></i>  Usuario: ' + nombre) : ('<i class="fa fa-file text-success"></i>  Nuevo usuario ')
+        $.ajax({
+            type: "POST",
+            url: "${createLink(controller: 'usuario', action:'form_ajax')}",
+            data: {
+                id: id
+            },
+            success: function (msg) {
+                ceu = bootbox.dialog({
+                    id: "dlgCreateEditUsuario",
+                    title: titulo,
+                    closeButton: false,
+                    message: msg,
+                    buttons: {
+                        cancelar: {
+                            label: "<i class='fa fa-times'></i>  Cancelar",
+                            className: "btn-info",
+                            callback: function () {
+                            }
+                        },
+                        guardar: {
+                            label: "<i class='fa fa-save'></i>  Guardar",
+                            className: "btn-success",
+                            callback: function () {
+                                return guardarUsuario();
+                            }
+                        }
+                    } //buttons
+                }); //dialog
+            } //success
+        }); //ajax
     }
 
-%{--    function deleteRow(itemId) {--}%
-%{--        bootbox.dialog({--}%
-%{--            title   : "Alerta",--}%
-%{--            message : "<i class='fa fa-trash-o fa-3x pull-left text-danger text-shadow'></i><p>¿Está seguro que desea eliminar el Articulo seleccionado? Esta acción no se puede deshacer.</p>",--}%
-%{--            buttons : {--}%
-%{--                cancelar : {--}%
-%{--                    label     : "Cancelar",--}%
-%{--                    className : "btn-primary",--}%
-%{--                    callback  : function () {--}%
-%{--                    }--}%
-%{--                },--}%
-%{--                eliminar : {--}%
-%{--                    label     : "<i class='fa fa-trash-o'></i> Eliminar",--}%
-%{--                    className : "btn-danger",--}%
-%{--                    callback  : function () {--}%
-%{--                        $.ajax({--}%
-%{--                            type    : "POST",--}%
-%{--                            url     : '${createLink(action:'delete_ajax')}',--}%
-%{--                            data    : {--}%
-%{--                                id : itemId--}%
-%{--                            },--}%
-%{--                            success : function (msg) {--}%
-%{--                                var parts = msg.split("_");--}%
-%{--                                log(parts[1], parts[0] === "OK" ? "success" : "error"); // log(msg, type, title, hide)--}%
-%{--                                if (parts[0] === "OK") {--}%
-%{--                                    location.reload();--}%
-%{--                                }--}%
-%{--                            }--}%
-%{--                        });--}%
-%{--                    }--}%
-%{--                }--}%
-%{--            }--}%
-%{--        });--}%
-%{--    }--}%
+    function guardarUsuario(){
+        var $form = $("#frmUsuario");
+        var data = $form.serialize();
+        if ($form.valid()) {
+            var l = cargarLoader("Guardando...")
+            $.ajax({
+                type: 'POST',
+                url: "${createLink(controller: 'usuario', action: 'save_ajax')}",
+                data: data,
+                success: function (msg) {
+                    cerrarLoader(l);
+                    var parts = msg.split("_");
+                    if (parts[0] === 'ok') {
+                        resultado(parts[1], "success");
+                        cerrarEditarUsuario();
+                        cargarTablaUsuarios();
+                    } else {
+                        resultado(parts[1], "error");
+                    }
+                }
+            });
+        }
+        return false
+    }
+
+    %{--    function deleteRow(itemId) {--}%
+    %{--        bootbox.dialog({--}%
+    %{--            title   : "Alerta",--}%
+    %{--            message : "<i class='fa fa-trash-o fa-3x pull-left text-danger text-shadow'></i><p>¿Está seguro que desea eliminar el Articulo seleccionado? Esta acción no se puede deshacer.</p>",--}%
+    %{--            buttons : {--}%
+    %{--                cancelar : {--}%
+    %{--                    label     : "Cancelar",--}%
+    %{--                    className : "btn-primary",--}%
+    %{--                    callback  : function () {--}%
+    %{--                    }--}%
+    %{--                },--}%
+    %{--                eliminar : {--}%
+    %{--                    label     : "<i class='fa fa-trash-o'></i> Eliminar",--}%
+    %{--                    className : "btn-danger",--}%
+    %{--                    callback  : function () {--}%
+    %{--                        $.ajax({--}%
+    %{--                            type    : "POST",--}%
+    %{--                            url     : '${createLink(action:'delete_ajax')}',--}%
+    %{--                            data    : {--}%
+    %{--                                id : itemId--}%
+    %{--                            },--}%
+    %{--                            success : function (msg) {--}%
+    %{--                                var parts = msg.split("_");--}%
+    %{--                                log(parts[1], parts[0] === "OK" ? "success" : "error"); // log(msg, type, title, hide)--}%
+    %{--                                if (parts[0] === "OK") {--}%
+    %{--                                    location.reload();--}%
+    %{--                                }--}%
+    %{--                            }--}%
+    %{--                        });--}%
+    %{--                    }--}%
+    %{--                }--}%
+    %{--            }--}%
+    %{--        });--}%
+    %{--    }--}%
 
     function cargarTablaUsuarios() {
         $.ajax({
@@ -94,6 +149,10 @@
                 $("#divUsuarios").html(msg)
             } //success
         }); //ajax
+    }
+
+    function cerrarEditarUsuario(){
+        ceu.modal("hide")
     }
 
 </script>

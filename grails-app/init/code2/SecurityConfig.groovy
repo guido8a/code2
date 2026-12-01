@@ -71,7 +71,7 @@ class SecurityConfig {
 //                            .requestMatchers('/descargas' ).hasAnyAuthority('Usuario')
 
                     // Ambos roles
-                            .requestMatchers('/descargas').hasAnyAuthority('Usuario', 'Administrador')
+                            .requestMatchers('/articulo/descargas').hasAnyAuthority('Usuario', 'Administrador')
 
                     // ========== LO DEMÁS: requiere login ==========
                             .anyRequest().authenticated()

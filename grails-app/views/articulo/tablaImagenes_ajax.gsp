@@ -18,7 +18,7 @@
                 <td class="text-center">
                     <div class="btn-group btn-group-sm" role="group">
                         <button type="button" class="btn btn-outline-success"
-                                onclick="ordenar(${imagen.id}, ${imagen?.orden})" title="Editar orden">
+                                onclick="ordenar(${imagen.id}, '${imagen?.orden}')" title="Editar orden">
                             <i class="fa fa-retweet"></i>
                         </button>
                         <button type="button" class="btn btn-outline-danger"

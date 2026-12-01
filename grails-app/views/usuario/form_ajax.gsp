@@ -1,80 +1,84 @@
+<style>
+/* Toggle switch más grande y con color personalizado */
+.form-switch .form-check-input {
+    width: 3em;
+    height: 1.5em;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.form-switch .form-check-input:checked {
+    background-color: #198754;   /* verde para "activo" */
+    border-color: #198754;
+}
+
+.form-switch .form-check-input:focus {
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
+}
+
+.form-switch .form-check-label {
+    cursor: pointer;
+    margin-left: 0.5rem;
+    font-weight: 500;
+}
+
+</style>
+
 <div class="container-fluid px-3 py-2">
     <g:form name="frmUsuario" role="form" action="save_ajax" method="POST">
-        <g:hiddenField name="id" value="${seccion?.id}"/>
+        <g:hiddenField name="id" value="${usuario?.id}"/>
         <div class="row g-3 mb-3">
-            <div class="col-md-3">
-                <label for="sitio" class="form-label fw-semibold text-secondary">
-                    <i class="bi bi-folder me-1"></i> Sitio
+            <div class="col-md-8">
+                <label for="nombre" class="form-label fw-semibold text-secondary">
+                    <i class="fa fa-user me-1"></i> Nombre
                 </label>
-                <g:select name="sitio" id="sitio"
-                          from="${code2.Sitio.list()}"
-                          optionKey="id"
-                          optionValue="nombre"
-                          value="${seccion?.sitio?.id}"
-                          class="form-select"/>
+                <g:textField name="nombre" id="nombre"
+                             class="form-control required" maxlength="100" minlength="3"
+                             value="${usuario?.nombre}"/>
             </div>
-
-            <div class="col-md-3">
-                <label for="layout" class="form-label fw-semibold text-secondary">
-                    <i class="bi bi-folder me-1"></i> Layout
+            <div class="col-md-4">
+                <label class="form-label fw-semibold text-secondary">
+                    <i class="fa fa-eye me-1"></i> Estado
                 </label>
-                <g:select name="layout" id="layout"
-                          from="${code2.Layout.list()}"
-                          optionKey="id"
-                          optionValue="descripcion"
-                          value="${seccion?.layout?.id}"
-                          class="form-select"/>
-            </div>
-
-            <div class="col-md-3">
-                <label for="orden" class="form-label fw-semibold text-secondary">
-                    <i class="bi bi-sort-numeric-down me-1"></i> Orden
-                </label>
-                <g:textField name="orden" id="orden"
-                             class="form-control required" maxlength="3"
-                             value="${seccion?.orden}"/>
-            </div>
-
-            <div class="col-md-3">
-                <label for="estado" class="form-label fw-semibold text-secondary">
-                    <i class="bi bi-toggle-on me-1"></i> Estado
-                </label>
-                <g:select name="estado" id="estado"
-                          from="${['N':'Provisional', 'A':'Aprobado']}"
-                          optionValue="value" optionKey="key"
-                          value="${seccion?.estado}"
-                          class="form-select"/>
-            </div>
-        </div>
-        <div class="row g-3 mb-3">
-            <div class="col-12">
-                <label for="titulo" class="form-label fw-semibold text-secondary">
-                    <i class="bi bi-fonts me-1"></i> Título
-                </label>
-                <g:textField name="titulo" id="titulo"
-                             class="form-control required" maxlength="255"
-                             value="${seccion?.titulo}"/>
-            </div>
-        </div>
-        <div class="row g-3 mb-3">
-            <div class="col-12">
-                <label for="subtitulo" class="form-label fw-semibold text-secondary">
-                    <i class="bi bi-type me-1"></i> Subtítulo
-                </label>
-                <g:textArea name="subtitulo" id="subtitulo"
-                            class="form-control required" maxlength="255"
-                            rows="2"
-                            value="${seccion?.subtitulo}" style="resize: none"/>
+                <div class="form-check form-switch">
+                    <g:checkBox name="enabled" value="${usuario?.enabled}"
+                                class="form-check-input"
+                                id="enabledSwitch"/>
+                    <label class="form-check-label" for="enabledSwitch">
+                        <span id="estadoTexto">
+                            ${usuario?.enabled ? 'ACTIVO' : 'INACTIVO'}
+                        </span>
+                    </label>
+                </div>
             </div>
         </div>
         <div class="row g-3 mb-3">
             <div class="col-md-12">
-                <label for="menu" class="form-label fw-semibold text-secondary">
-                    <i class="bi bi-search me-1"></i> Menú
+                <label for="username" class="form-label fw-semibold text-secondary">
+                    <i class="fa fa-cogs me-1"></i> Usuario
                 </label>
-                <g:textField name="menu" id="menu"
-                             class="form-control required" maxlength="63"
-                             value="${seccion?.menu}"/>
+                <g:textField name="username" id="username"
+                             class="form-control required" maxlength="50" minlength="3"
+                             value="${usuario?.username}"/>
+            </div>
+        </div>
+        <div class="row g-3 mb-3">
+            <div class="col-md-12">
+                <label for="password" class="form-label fw-semibold text-secondary">
+                    <i class="bi bi-pass me-1"></i> Password
+                </label>
+                <input type="password" class="form-control" id="password" name="password" minlength="6"
+                       required minlength="6" value="${usuario?.password}"/>
+            </div>
+        </div>
+        <div class="row g-3 mb-3">
+            <div class="col-md-12">
+                <label for="email" class="form-label fw-semibold text-secondary">
+                    <i class="bi bi-mailbox me-1"></i> Email
+                </label>
+                <g:textField name="email" id="email"
+                             class="form-control required" maxlength="255"
+                             value="${usuario?.email}"/>
             </div>
         </div>
     </g:form>
@@ -82,7 +86,13 @@
 
 <script type="text/javascript">
 
-    var validator = $("#frmSeccion").validate({
+    $(function() {
+        $('#enabledSwitch').on('change', function() {
+            $('#estadoTexto').text(this.checked ? 'ACTIVO' : 'INACTIVO');
+        });
+    });
+
+    var validator = $("#frmUsuario").validate({
         errorClass: "help-block",
         errorPlacement: function (error, element) {
             if (element.parent().hasClass("input-group")) {
@@ -97,9 +107,9 @@
         }
     });
 
-    $(".form-control, .form-select").keydown(function (ev) {
+    $(".form-control").keydown(function (ev) {
         if (ev.keyCode === 13) {
-            guardarSeccion();
+            guardarUsuario();
             return false;
         }
         return true;

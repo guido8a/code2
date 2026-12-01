@@ -53,17 +53,19 @@ class ImagenController {
 
     @Transactional
     def guardarOrden_ajax(){
+//        println("params " + params)
         def imagen = Imagen.get(params.id)
         def articulo = imagen.articulo
         def existeOrden = Imagen.findAllByArticuloAndOrdenAndIdNotEqual(articulo, params.valor as Integer, imagen?.id)
 
         if(existeOrden){
-            render "no_El numero de orden ya fue asignado a otra imagen"
-        }else{
-            imagen.orden = params.valor as Integer
-            imagen.save(flush:true)
-            render "ok_Orden guardado correctamente"
+            render "no_El número de orden ya fue asignado a otra imagen"
+            return
         }
+
+        imagen.orden = params.valor as Integer
+        imagen.save(flush:true)
+        render "ok_Orden guardado correctamente"
 
     }
 

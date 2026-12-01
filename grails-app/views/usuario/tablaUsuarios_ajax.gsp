@@ -37,7 +37,7 @@
                                 <i class="fa fa-search"></i>
                             </button>
                             <button type="button" class="btn btn-success"
-                                    onclick="editarCrearUsuario(${usuario.id})" title="Editar">
+                                    onclick="editarCrearUsuario(${usuario.id}, '${usuario?.nombre}')" title="Editar">
                                 <i class="fa fa-edit"></i>
                             </button>
                             <button type="button" class="btn btn-danger"

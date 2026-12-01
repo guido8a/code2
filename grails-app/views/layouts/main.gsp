@@ -142,7 +142,8 @@
 %{--<asset:javascript src="jquery-3.7.0.min.js"/>--}%
 <asset:javascript src="jquery.validate.min.js"/>
 
-<asset:javascript src="bootbox.min.js"/>
+%{--<asset:javascript src="bootbox.min.js"/>--}%
+<asset:javascript src="bootbox.all.min.js"/>
 <asset:javascript src="scripts.js"/>
 <asset:javascript src="application.js"/>
 <g:pageProperty name="page.scripts"/>
