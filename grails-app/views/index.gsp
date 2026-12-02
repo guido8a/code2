@@ -67,7 +67,7 @@
             </div>
         </div>
         <div class="d-grid gap-3 d-sm-flex justify-content-sm-center justify-content-xl-start">
-            <a class="btn btn-primary btn-lg px-4 me-sm-3" href="#productos">Más servicios</a>
+            <a class="btn btn-primary btn-lg px-4 me-sm-3" href="${createLink(controller: 'articulo', action: 'servicio_list')}">Más servicios</a>
         </div>
     </div>
 </section>
