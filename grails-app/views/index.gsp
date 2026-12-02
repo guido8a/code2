@@ -25,12 +25,12 @@
                     <p class="lead fw-normal text-white-50 mb-4">
                         <strong>Tecnología para el Desarrollo Integral</strong>
                     </p>
-                    <p class="lead fw-normal text-white-50 mb-6">
-                        Desarrollamos sistemas de información a medida, web y móviles, para convertir la tecnología
-                        en el principal aliado de tu éxito empresarial e institucional.
-                        Soluciones robustas con software libre para construcción, planificación, educación,
-                        finanzas, producción y seguros. Además, plataforma en línea y SaaS especializado en medicina,
-                        construcción y administración de condominios.</p>
+%{--                    <p class="lead fw-normal text-white-50 mb-6">--}%
+%{--                        Desarrollamos sistemas de información a medida, web y móviles, para convertir la tecnología--}%
+%{--                        en el principal aliado de tu éxito empresarial e institucional.--}%
+%{--                        Soluciones robustas con software libre para construcción, planificación, educación,--}%
+%{--                        finanzas, producción y seguros. Además, plataforma en línea y SaaS especializado en medicina,--}%
+%{--                        construcción y administración de condominios.</p>--}%
                     <div class="d-grid gap-3 d-sm-flex justify-content-sm-center justify-content-xl-start">
                         <a class="btn btn-primary btn-lg px-4 me-sm-3" href="#seccion_ia">Sistemas con integración de IA</a>
                         <a class="btn btn-primary btn-lg px-4 me-sm-3" href="#productos">Nuestros Productos</a>
@@ -77,10 +77,16 @@
         <div class="row gx-5 justify-content-center">
             <div class="col-lg-10 col-xl-7">
                 <div class="text-center">
-                    <div class="fs-4 mb-4 fst-italic">"Usamos la tecnología para que
-                    nuestros clientes cuenten con una solución de software que
-                    les permita contar con una herramienta útil y eficaz para sus procesos."
-                    </div>
+%{--                    <div class="fs-4 mb-4 fst-italic">"Usamos la tecnología para que--}%
+%{--                    nuestros clientes cuenten con una solución de software que--}%
+%{--                    les permita contar con una herramienta útil y eficaz para sus procesos."--}%
+%{--                    </div>--}%
+                    <p class="lead fw-normal text-black mb-6">
+                        Desarrollamos sistemas de información a medida, web y móviles, para convertir la tecnología
+                        en el principal aliado de tu éxito empresarial e institucional.
+                        Soluciones robustas con software libre para construcción, planificación, educación,
+                        finanzas, producción y seguros. Además, plataforma en línea y SaaS especializado en medicina,
+                        construcción y administración de condominios.</p>
                     <div class="d-flex align-items-center justify-content-center">
                         <img class="me-3"
                              style="height: 30px;"
