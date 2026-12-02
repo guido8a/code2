@@ -21,7 +21,8 @@
                                 <div class="mb-3 d-flex justify-content-center">
                                     <img class="mb-2"
                                          style="height: 100px;"
-                                         src="${createLink(controller: 'imagen', action: 'mostrarImagen', params: [ruta: "articulo_${articulo?.id}/${code2.Imagen.findByArticuloAndOrden(code2.Articulo.get(articulo?.id), 1)?.nombre}"])}"
+                                         src="${createLink(controller: 'imagen', action: 'mostrarImagen',
+                                                 params: [ruta: "articulo_${articulo?.id}/${code2.Imagen.findByArticuloAndOrden(code2.Articulo.get(articulo?.id), 1)?.nombre}"])}"
                                          alt="Logo" />
                                 </div>
                                 <h4 class="fw-bold mb-2">${articulo?.titulo}</h4>

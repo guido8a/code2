@@ -39,8 +39,8 @@ grails:
   profile: web
   controllers:
     upload:
-      maxFileSize: 30000000
-      maxRequestSize: 30000000
+      maxFileSize: 210000000
+      maxRequestSize: 210000000
 
   # ============ SPRING MULTIPART ============
   spring:
@@ -49,9 +49,9 @@ grails:
         timeout: 30m
       multipart:
         enabled: true
-        max-file-size: 10MB
-        max-request-size: 20MB
-        file-size-threshold: 2MB
+        max-file-size: 210MB
+        max-request-size: 210MB
+#        file-size-threshold: 20MB
 
   # ============ TOMCAT (CLAVE) ============
   server:

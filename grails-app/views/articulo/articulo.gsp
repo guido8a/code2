@@ -44,7 +44,7 @@
                             <div class="text-start small">
                                 <p class="text-muted mb-2">
                                     <i class="fa fa-phone me-1 text-primary"></i>
-                                    <strong>Teléfonos:</strong> 02-501-9108 <br/> 098 491 6620
+                                    <strong>Teléfonos:</strong> 098 491 6620
                                 </p>
                                 <p class="text-muted mb-0">
                                     <i class="bi bi-geo-alt me-1 text-primary"></i>

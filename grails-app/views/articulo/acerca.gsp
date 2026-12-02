@@ -13,7 +13,7 @@
         <%-- Encabezado --%>
         <div class="text-center mb-5">
             <h1 class="fw-bolder mb-2">${articulo?.titulo}</h1>
-%{--            <p class="lead fw-normal text-muted mb-0">¿Quiénes somos?</p>--}%
+            <p class="lead fw-normal text-muted mb-0">Tecnología para el Desarrollo Integral</p>
             <hr class="w-25 mx-auto mt-4" style="border-top: 3px solid #0d6efd; opacity: 1;"/>
         </div>
 
@@ -119,7 +119,7 @@
                         <div class="text-start small">
                             <p class="text-muted mb-2">
                                 <i class="fa fa-phone me-1 text-primary"></i>
-                                <strong>Teléfonos:</strong> 02-501-9108 / 098 491 6620
+                                <strong>Teléfonos:</strong> 098 491 6620
                             </p>
                             <p class="text-muted mb-0">
                                 <i class="bi bi-geo-alt me-1 text-primary"></i>
