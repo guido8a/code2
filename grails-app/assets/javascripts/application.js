@@ -69,3 +69,9 @@ function resultado(texto, tipo) {
     return dr;
 }
 
+function validarSoloNumeros(ev) {
+    if (ev.key >= '0' && ev.key <= '9') return true;
+    if (['Backspace', 'Delete', 'Tab', 'ArrowLeft', 'ArrowRight', 'Enter'].includes(ev.key)) return true;
+    return false;
+}
+

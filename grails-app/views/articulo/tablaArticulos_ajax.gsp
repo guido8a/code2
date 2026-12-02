@@ -184,7 +184,7 @@
 
     function deleteArticulo(id, nombre){
         bootbox.confirm({
-            message: "<i class='fa fa-3x fa-trash text-danger'></i> <strong style='font-size: 14px'>  Está seguro que desea borrar el artículo: </strong> " +  nombre  + " ?",
+            message: "<i class='fa fa-2x fa-trash text-danger'></i> <strong style='font-size: 14px'>  Está seguro que desea borrar el artículo: </strong> " +  nombre  + " ?",
             buttons: {
                 confirm: {
                     label: '<i class="fa fa-trash"></i> Borrar',

@@ -41,7 +41,7 @@
 </div>
 
 <script type="text/javascript">
-    var ceu;
+    var ceu, pfu;
 
     cargarTablaUsuarios();
 
@@ -104,40 +104,124 @@
         return false
     }
 
-    %{--    function deleteRow(itemId) {--}%
-    %{--        bootbox.dialog({--}%
-    %{--            title   : "Alerta",--}%
-    %{--            message : "<i class='fa fa-trash-o fa-3x pull-left text-danger text-shadow'></i><p>¿Está seguro que desea eliminar el Articulo seleccionado? Esta acción no se puede deshacer.</p>",--}%
-    %{--            buttons : {--}%
-    %{--                cancelar : {--}%
-    %{--                    label     : "Cancelar",--}%
-    %{--                    className : "btn-primary",--}%
-    %{--                    callback  : function () {--}%
-    %{--                    }--}%
-    %{--                },--}%
-    %{--                eliminar : {--}%
-    %{--                    label     : "<i class='fa fa-trash-o'></i> Eliminar",--}%
-    %{--                    className : "btn-danger",--}%
-    %{--                    callback  : function () {--}%
-    %{--                        $.ajax({--}%
-    %{--                            type    : "POST",--}%
-    %{--                            url     : '${createLink(action:'delete_ajax')}',--}%
-    %{--                            data    : {--}%
-    %{--                                id : itemId--}%
-    %{--                            },--}%
-    %{--                            success : function (msg) {--}%
-    %{--                                var parts = msg.split("_");--}%
-    %{--                                log(parts[1], parts[0] === "OK" ? "success" : "error"); // log(msg, type, title, hide)--}%
-    %{--                                if (parts[0] === "OK") {--}%
-    %{--                                    location.reload();--}%
-    %{--                                }--}%
-    %{--                            }--}%
-    %{--                        });--}%
-    %{--                    }--}%
-    %{--                }--}%
-    %{--            }--}%
-    %{--        });--}%
-    %{--    }--}%
+    function deleteUsuario(id, nombre){
+        bootbox.confirm({
+            message: "<i class='fa fa-2x fa-trash text-danger'></i> <b style='font-size: 14px'>  Está seguro que desea borrar el usuario: </b> " +  nombre  + " ?",
+            buttons: {
+                confirm: {
+                    label: '<i class="fa fa-trash"></i> Borrar',
+                    className: 'btn-danger'
+                },
+                cancel: {
+                    label: '<i class="fa fa-times"></i> Cancelar',
+                    className: 'btn-info'
+                }
+            },
+            callback: function (result) {
+                if(result){
+                    var l = cargarLoader("Borrando...")
+                    $.ajax({
+                        type: 'POST',
+                        url: '${createLink(controller: 'usuario', action: 'delete_ajax')}',
+                        data:{
+                            id: id
+                        },
+                        success: function (msg) {
+                            cerrarLoader(l);
+                            var parts = msg.split("_");
+                            if(parts[0] === 'ok'){
+                                resultado(parts[1],"success");
+                                cargarTablaUsuarios()
+                            }else{
+                                resultado(parts[1], 'error')
+                            }
+                        }
+                    });
+                }
+            }
+        });
+    }
+
+    function verUsuario(id, nombre) {
+        $.ajax({
+            type: "POST",
+            url: "${createLink(controller: 'usuario', action:'show_ajax')}",
+            data: {
+                id: id
+            },
+            success: function (msg) {
+                var va = bootbox.dialog({
+                    id: "dlgVerSeccion",
+                    title: "<i class='fa fa-edit text-bg-success'></i> Usuario: " + nombre,
+                    closeButton: false,
+                    message: msg,
+                    buttons: {
+                        cancelar: {
+                            label: "<i class='fa fa-times'></i>  Cancelar",
+                            className: "btn-info",
+                            callback: function () {
+                            }
+                        }
+                    } //buttons
+                }); //dialog
+            } //success
+        }); //ajax
+    }
+
+    function perfiles(id, nombre) {
+        $.ajax({
+            type: "POST",
+            url: "${createLink(controller: 'usuario', action:'perfiles_ajax')}",
+            data: {
+                id: id
+            },
+            success: function (msg) {
+                pfu = bootbox.dialog({
+                    id: "dlgPerfilesUsuario",
+                    title: '<i class="fa fa-user-gear text-bg-success"></i> Perfiles del usuario: ' + nombre,
+                    closeButton: false,
+                    message: msg,
+                    buttons: {
+                        cancelar: {
+                            label: "<i class='fa fa-times'></i>  Cancelar",
+                            className: "btn-info",
+                            callback: function () {
+                            }
+                        },
+                        guardar: {
+                            label: "<i class='fa fa-save'></i>  Guardar",
+                            className: "btn-success",
+                            callback: function () {
+                                return guardarPerfiles();
+                            }
+                        }
+                    } //buttons
+                }); //dialog
+            } //success
+        }); //ajax
+    }
+
+    function guardarPerfiles(){
+        var $form = $("#frmPerfiles");
+        var data = $form.serialize();
+            var l = cargarLoader("Guardando...")
+            $.ajax({
+                type: 'POST',
+                url: "${createLink(controller: 'usuario', action: 'savePerfiles_ajax')}",
+                data: data,
+                success: function (msg) {
+                    cerrarLoader(l);
+                    var parts = msg.split("_");
+                    if (parts[0] === 'ok') {
+                        resultado(parts[1], "success");
+                        cerrarPerfiles();
+                    } else {
+                        resultado(parts[1], "error");
+                    }
+                }
+            });
+        return false
+    }
 
     function cargarTablaUsuarios() {
         $.ajax({
@@ -153,6 +237,10 @@
 
     function cerrarEditarUsuario(){
         ceu.modal("hide")
+    }
+
+    function cerrarPerfiles(){
+        pfu.modal("hide")
     }
 
 </script>

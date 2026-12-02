@@ -59,7 +59,7 @@
 
     function deleteImagen(id){
         bootbox.confirm({
-            message: "<i class='fa fa-3x fa-trash text-danger'></i> <strong style='font-size: 14px'>  Está seguro que desea borrar la imagen? </strong>",
+            message: "<i class='fa fa-2x fa-trash text-danger'></i> <strong style='font-size: 14px'>  Está seguro que desea borrar la imagen? </strong>",
             buttons: {
                 confirm: {
                     label: '<i class="fa fa-trash"></i> Borrar',
@@ -170,17 +170,11 @@
 
     //validacion de solo digitos numericos
     $(document).on('keydown', '.bootbox-input', function(ev) {
-        if (!validarNum(ev)) {
+        if (!validarSoloNumeros(ev)) {
             ev.preventDefault();
             return false;
         }
     });
-
-    function validarNum(ev) {
-        if (ev.key >= '0' && ev.key <= '9') return true;
-        if (['Backspace', 'Delete', 'Tab', 'ArrowLeft', 'ArrowRight', 'Enter'].includes(ev.key)) return true;
-        return false;
-    }
 
 </script>
 

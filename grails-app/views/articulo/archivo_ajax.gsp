@@ -59,7 +59,7 @@
 
     function deleteArchivo(id){
         bootbox.confirm({
-            message: "<i class='fa fa-3x fa-trash text-danger'></i> <strong style='font-size: 14px'>  Está seguro que desea borrar el archivo? </strong>",
+            message: "<i class='fa fa-2x fa-trash text-danger'></i> <strong style='font-size: 14px'>  Está seguro que desea borrar el archivo? </strong>",
             buttons: {
                 confirm: {
                     label: '<i class="fa fa-trash"></i> Borrar',

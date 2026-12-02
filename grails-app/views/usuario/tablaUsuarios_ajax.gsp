@@ -3,11 +3,12 @@
         <table class="table table-hover align-middle mb-0" style="table-layout: fixed; width: 100%;">
             <thead class="table-dark sticky-top">
             <tr style="width: 100%">
-                <th scope="col" style="width: 20%;">Nombre</th>
-                <th scope="col" style="width: 25%;">Usuario</th>
+                <th scope="col" style="width: 15%;">Nombre</th>
+                <th scope="col" style="width: 20%;">Usuario</th>
                 <th scope="col" style="width: 20%;">Email</th>
-                <th scope="col" style="width: 10%;">Fecha</th>
-                <th scope="col" style="width: 10%;">Estado</th>
+                <th scope="col" style="width: 10%;" >Fecha</th>
+                <th scope="col" style="width: 10%;" class="text-center">Estado</th>
+                <th scope="col" style="width: 10%;" class="text-center">Perfiles</th>
                 <th scope="col" style="width: 15%;" class="text-center">Acciones</th>
             </tr>
             </thead>
@@ -32,6 +33,14 @@
                     </td>
                     <td class="text-center">
                         <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-success"
+                                    onclick="perfiles(${usuario.id}, '${usuario?.nombre}')" title="Perfiles del usuario">
+                                <i class="fa fa-user-gear"></i>
+                            </button>
+                        </div>
+                    </td>
+                    <td class="text-center">
+                        <div class="btn-group btn-group-sm" role="group">
                             <button type="button" class="btn btn-primary"
                                     onclick="verUsuario(${usuario.id}, '${usuario?.nombre}')" title="Ver">
                                 <i class="fa fa-search"></i>
@@ -41,7 +50,7 @@
                                 <i class="fa fa-edit"></i>
                             </button>
                             <button type="button" class="btn btn-danger"
-                                    onclick="deleteUsuario(${usuario.id})" title="Eliminar">
+                                    onclick="deleteUsuario(${usuario.id}, '${usuario?.nombre}')" title="Eliminar">
                                 <i class="fa fa-trash"></i>
                             </button>
                         </div>
@@ -60,68 +69,3 @@
         </table>
     </div>
 </div>
-
-<script type="text/javascript">
-
-    function verUsuario(id, nombre) {
-        $.ajax({
-            type: "POST",
-            url: "${createLink(controller: 'usuario', action:'show_ajax')}",
-            data: {
-                id: id
-            },
-            success: function (msg) {
-                var va = bootbox.dialog({
-                    id: "dlgVerSeccion",
-                    title: "<i class='fa fa-edit text-bg-success'></i> Usuario: " + nombre,
-                    closeButton: false,
-                    message: msg,
-                    buttons: {
-                        cancelar: {
-                            label: "<i class='fa fa-times'></i>  Cancelar",
-                            className: "btn-info",
-                            callback: function () {
-                            }
-                        }
-                    } //buttons
-                }); //dialog
-            } //success
-        }); //ajax
-    }
-
-    %{--function deleteSeccion(id, nombre) {--}%
-    %{--    bootbox.confirm({--}%
-    %{--        message: "<i class='fa fa-3x fa-trash text-danger'></i> <strong style='font-size: 14px'>  Está seguro que desea borrar la sección: </strong> " + nombre + " ?",--}%
-    %{--        buttons: {--}%
-    %{--            confirm: {--}%
-    %{--                label: '<i class="fa fa-trash"></i> Borrar',--}%
-    %{--                className: 'btn-danger'--}%
-    %{--            },--}%
-    %{--            cancel: {--}%
-    %{--                label: '<i class="fa fa-times"></i> Cancelar',--}%
-    %{--                className: 'btn-info'--}%
-    %{--            }--}%
-    %{--        },--}%
-    %{--        callback: function (result) {--}%
-    %{--            if (result) {--}%
-    %{--                $.ajax({--}%
-    %{--                    type: 'POST',--}%
-    %{--                    url: '${createLink(controller: 'seccion', action: 'borrarSeccion_ajax')}',--}%
-    %{--                    data: {--}%
-    %{--                        id: id--}%
-    %{--                    },--}%
-    %{--                    success: function (msg) {--}%
-    %{--                        var parts = msg.split("_");--}%
-    %{--                        if (parts[0] === 'ok') {--}%
-    %{--                            resultado(parts[1], "success");--}%
-    %{--                            cargarTablaSeccion();--}%
-    %{--                        } else {--}%
-    %{--                            resultado(parts[1], 'error')--}%
-    %{--                        }--}%
-    %{--                    }--}%
-    %{--                });--}%
-    %{--            }--}%
-    %{--        }--}%
-    %{--    });--}%
-    %{--}--}%
-</script>
