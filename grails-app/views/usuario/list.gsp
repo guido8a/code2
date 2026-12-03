@@ -203,12 +203,16 @@
 
     function guardarPerfiles(){
         var $form = $("#frmPerfiles");
-        var data = $form.serialize();
+        // var data = $form.serialize();
+        var formData = new FormData($form[0]);
             var l = cargarLoader("Guardando...")
             $.ajax({
                 type: 'POST',
                 url: "${createLink(controller: 'usuario', action: 'savePerfiles_ajax')}",
-                data: data,
+                // data: data,
+                data: formData,
+                processData: false,   // ← NO procesar el FormData
+                contentType: false,   // ← NO establecer Content-Type
                 success: function (msg) {
                     cerrarLoader(l);
                     var parts = msg.split("_");
