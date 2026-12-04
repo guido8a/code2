@@ -195,6 +195,11 @@ class ArticuloController {
         return [articulo: articulo, clientes: clientes]
     }
 
+    def ia(){
+        def articulo = Articulo.get(params.id)
+        return [articulo: articulo]
+    }
+
     def producto_list(){
 
     }

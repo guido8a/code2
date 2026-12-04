@@ -32,7 +32,7 @@
 %{--                        finanzas, producción y seguros. Además, plataforma en línea y SaaS especializado en medicina,--}%
 %{--                        construcción y administración de condominios.</p>--}%
                     <div class="d-grid gap-3 d-sm-flex justify-content-sm-center justify-content-xl-start">
-                        <a class="btn btn-primary btn-lg px-4 me-sm-3" href="#seccion_ia">Sistemas con integración de IA</a>
+%{--                        <a class="btn btn-primary btn-lg px-4 me-sm-3" href="#seccion_ia">Sistemas con integración de IA</a>--}%
                         <a class="btn btn-primary btn-lg px-4 me-sm-3" href="#productos">Nuestros Productos</a>
                         <a class="btn btn-outline-light btn-lg px-4" href="#informacion">Más información</a>
                     </div>
@@ -51,8 +51,10 @@
 <section class="py-5" id="features">
     <div class="container px-5 my-5">
         <div class="row gx-5">
-            <div class="col-lg-4 mb-5 mb-lg-0"><h2 class="fw-bolder mb-0">NUESTROS <br/> SERVICIOS.</h2></div>
+%{--            <div class="col-lg-4 mb-5 mb-lg-0"><h2 class="fw-bolder mb-0">NUESTROS <br/> SERVICIOS.</h2></div>--}%
+            <div class="col-lg-4 mb-5 mb-lg-0"><h2 class="fw-bolder mb-0">NUESTROS SERVICIOS.</h2></div>
             <div class="col-lg-8">
+                Desarrollo de sistemas a medida, consultoría, cursos virtuales, capacitación...
                 <div class="row gx-5 row-cols-1 row-cols-md-2">
                     <g:if test="${code2.Articulo.findAllByDestacadoAndSeccion('S', code2.Seccion.get(2))}">
                         <g:each in="${code2.Articulo.findAllByDestacadoAndSeccion('S', code2.Seccion.get(2))[0..3]}" var="seccion" >
@@ -77,16 +79,16 @@
         <div class="row gx-5 justify-content-center">
             <div class="col-lg-10 col-xl-7">
                 <div class="text-center">
-%{--                    <div class="fs-4 mb-4 fst-italic">"Usamos la tecnología para que--}%
-%{--                    nuestros clientes cuenten con una solución de software que--}%
-%{--                    les permita contar con una herramienta útil y eficaz para sus procesos."--}%
-%{--                    </div>--}%
-                    <p class="lead fw-normal text-black mb-6">
+                    <div class="fs-4 mb-4 fst-italic">"Usamos la tecnología para que
+                    nuestros clientes cuenten con una solución de software que
+                    les permita contar con una herramienta útil y eficaz para sus procesos."
+                    </div>
+                    <div class="lead fw-normal text-black mb-4 col-lg-12">
                         Desarrollamos sistemas de información a medida, web y móviles, para convertir la tecnología
                         en el principal aliado de tu éxito empresarial e institucional.
                         Soluciones robustas con software libre para construcción, planificación, educación,
                         finanzas, producción y seguros. Además, plataforma en línea y SaaS especializado en medicina,
-                        construcción y administración de condominios.</p>
+                        construcción y administración de condominios.</div>
                     <div class="d-flex align-items-center justify-content-center">
                         <img class="me-3"
                              style="height: 30px;"

@@ -57,6 +57,9 @@
                     <g:link class="nav-link" controller="articulo" action="acerca" params="[id: 2]"><i class="fa fa-eye"></i> Acerca</g:link>
                 </li>
                 <li class="nav-item">
+                    <g:link class="nav-link" controller="articulo" action="ia" params="[id: 27]"><i class="fa fa-robot"></i> IA</g:link>
+                </li>
+                <li class="nav-item">
                     <g:link class="nav-link" controller="articulo" action="descargas"><i class="fa fa-download"></i> Descargas</g:link>
                 </li>
                 <li class="nav-item dropdown">
