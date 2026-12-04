@@ -54,7 +54,7 @@
 %{--            <div class="col-lg-4 mb-5 mb-lg-0"><h2 class="fw-bolder mb-0">NUESTROS <br/> SERVICIOS.</h2></div>--}%
             <div class="col-lg-4 mb-5 mb-lg-0"><h2 class="fw-bolder mb-0">NUESTROS SERVICIOS.</h2></div>
             <div class="col-lg-8">
-                Desarrollo de sistemas a medida, consultoría, cursos virtuales, capacitación...
+%{--                Desarrollo de sistemas a medida, consultoría, cursos virtuales, capacitación...--}%
                 <div class="row gx-5 row-cols-1 row-cols-md-2">
                     <g:if test="${code2.Articulo.findAllByDestacadoAndSeccion('S', code2.Seccion.get(2))}">
                         <g:each in="${code2.Articulo.findAllByDestacadoAndSeccion('S', code2.Seccion.get(2))[0..3]}" var="seccion" >
