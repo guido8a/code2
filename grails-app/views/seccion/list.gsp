@@ -6,27 +6,7 @@
 </head>
 <body>
 
-<div class="d-flex justify-content-center mb-3 mt-3">
-    <div class="btn-toolbar" role="toolbar">
-        <div class="btn-group" role="group">
-            <g:link controller="seccion" action="list"
-                    class="btn ${controllerName == 'seccion' ? 'btn-primary' : 'btn-outline-primary'}"
-                    style="margin-right: 2px;">
-                <i class="bi bi-folder"></i> Secciones
-            </g:link>
-            <g:link controller="articulo" action="list"
-                    class="btn ${controllerName == 'articulo' ? 'btn-primary' : 'btn-outline-primary'}"
-                    style="margin-right: 2px;">
-                <i class="bi bi-file-earmark-text"></i> Artículos
-            </g:link>
-            <g:link controller="usuario" action="list"
-                    class="btn ${controllerName == 'usuario' ? 'btn-primary' : 'btn-outline-primary'}"
-                    style="margin-right: 2px;">
-                <i class="bi bi-person"></i> Usuarios
-            </g:link>
-        </div>
-    </div>
-</div>
+<ui:toolbar/>
 
 <div class="d-flex justify-content-center mb-3 mt-3">
     <div class="btn-group col-md-2 ms-4">

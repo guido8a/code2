@@ -37,6 +37,7 @@ class SecurityConfig {
                                     '/articulo/servicio/**',
                                     '/articulo/servicio_list',
                                     '/articulo/producto_list',
+                                    '/articulo/descargas',
                                     '/acerca',
                                     '/articulo/ia/**',
                                     '/registro',
@@ -66,13 +67,13 @@ class SecurityConfig {
 //                            ).authenticated()
 
                     // ========== SOLO ADMIN ==========
-                            .requestMatchers('/articulo/list','/seccion/list').hasAnyAuthority('Administrador')
+                            .requestMatchers('/articulo/list','/seccion/list', '/usuario/list', '/cliente/list').hasAnyAuthority('Administrador')
 
                     // ========== SOLO USUARIO ==========
 //                            .requestMatchers('/descargas' ).hasAnyAuthority('Usuario')
 
                     // Ambos roles
-                            .requestMatchers('/articulo/descargas').hasAnyAuthority('Usuario', 'Administrador')
+//                            .requestMatchers('/articulo/descargas').hasAnyAuthority('Usuario', 'Administrador')
 
                     // ========== LO DEMÁS: requiere login ==========
                             .anyRequest().authenticated()

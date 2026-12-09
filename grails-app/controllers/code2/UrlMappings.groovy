@@ -55,6 +55,8 @@ class UrlMappings {
         "/login"(controller: "login", action: "index")
         "/articulo/list"(controller: "articulo", action: "list")
         "/seccion/list"(controller: "seccion", action: "list")
+        "/usuario/list"(controller: "usuario", action: "list")
+        "/cliente/list"(controller: "cliente", action: "list")
         "/registro"(controller: "login", action: "registro")
         "/logout"(uri: "/logout")
 
