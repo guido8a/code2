@@ -35,7 +35,7 @@ class ClienteController {
 //        println("params gc " + params)
         def cliente
 
-        def sdf = new SimpleDateFormat("dd/MM/yyyy")
+        def sdf = new SimpleDateFormat("yyyy-MM-dd")
         def fechaDesde = params.fechaDesde ? sdf.parse(params.fechaDesde) : null
         def fechaHasta = params.fechaHasta ? sdf.parse(params.fechaHasta) : null
         def activo = params.enabled ? 'A' : 'I'

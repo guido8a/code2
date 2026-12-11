@@ -4,11 +4,10 @@
             <thead class="table-dark sticky-top">
             <tr style="width: 100%">
                 <th scope="col" style="width: 10%;">Código</th>
-                <th scope="col" style="width: 15%;">Nombre</th>
+                <th scope="col" style="width: 30%;">Nombre</th>
                 <th scope="col" style="width: 15%;">RUC</th>
                 <th scope="col" style="width: 10%;">F. Desde</th>
                 <th scope="col" style="width: 10%;">F. Hasta</th>
-                <th scope="col" style="width: 15%; text-align: center">Licencia</th>
                 <th scope="col" style="width: 10%;">Estado</th>
                 <th scope="col" style="width: 15%;" class="text-center">Acciones</th>
             </tr>
@@ -21,7 +20,6 @@
                     <td class="text-muted">${cliente?.ruc}</td>
                     <td class="text-muted"><g:formatDate date="${cliente?.fechaDesde}" format="dd-MM-yyyy"/></td>
                     <td class="text-muted"><g:formatDate date="${cliente?.fechaHasta}" format="dd-MM-yyyy"/></td>
-                    <td class="text-muted" style="text-align: center">${cliente?.licencia}</td>
                     <td style="text-align: center">
                         <g:if test="${cliente?.activo == 'A'}">
                             <span class="badge bg-success bg-opacity-10 text-success border border-success">

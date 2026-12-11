@@ -8,7 +8,8 @@
     <asset:link rel="icon" href="tedein-logo.png" type="image/x-ico"/>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/litepicker/dist/css/litepicker.css">
+%{--    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/litepicker/dist/css/litepicker.css">--}%
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@eonasdan/tempus-dominus@6.9.4/dist/css/tempus-dominus.min.css">
     <asset:stylesheet src="styles.css"/>
     <asset:stylesheet src="fontawesome.min.css"/>
     <asset:javascript src="jquery-3.7.0.min.js"/>
@@ -141,7 +142,8 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/litepicker/dist/litepicker.js"></script>
+%{--<script src="https://cdn.jsdelivr.net/npm/litepicker/dist/litepicker.js"></script>--}%
+<script src="https://cdn.jsdelivr.net/npm/@eonasdan/tempus-dominus@6.9.4/dist/js/tempus-dominus.min.js"></script>
 <asset:javascript src="jquery.validate.min.js"/>
 <asset:javascript src="bootbox.all.min.js"/>
 <asset:javascript src="scripts.js"/>

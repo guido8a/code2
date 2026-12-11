@@ -29,7 +29,7 @@
         <div class="row g-3 mb-3">
             <div class="col-md-8">
                 <label for="codigo" class="form-label fw-semibold text-secondary">
-                    <i class="fa fa-user me-1"></i> Código
+                    <i class="fa fa-list-numeric me-1"></i> Código
                 </label>
                 <g:textField name="codigo" id="codigo"
                              class="form-control required" maxlength="31" minlength="1"
@@ -53,15 +53,17 @@
             </div>
         </div>
         <div class="row g-3 mb-3">
-            <div class="col-md-7">
+            <div class="col-md-12">
                 <label for="nombre" class="form-label fw-semibold text-secondary">
                     <i class="fa fa-user me-1"></i> Nombre
                 </label>
-                <g:textField name="nombre" id="nombre"
-                             class="form-control required" maxlength="127" minlength="3"
-                             value="${cliente?.nombre}"/>
+                <g:textArea name="nombre" id="nombre"
+                            class="form-control required" maxlength="127" minlength="3"
+                            value="${cliente?.nombre}" style="resize: none"/>
             </div>
-            <div class="col-md-5">
+        </div>
+        <div class="row g-3 mb-3">
+            <div class="col-md-12">
                 <label for="ruc" class="form-label fw-semibold text-secondary">
                     <i class="bi bi-pass me-1"></i> RUC
                 </label>
@@ -73,64 +75,63 @@
         <div class="row g-3 mb-3">
             <div class="col-md-12">
                 <label for="licencia" class="form-label fw-semibold text-secondary">
-                    <i class="bi bi-mailbox me-1"></i> Licencia
+                    <i class="fa fa-unlock me-1"></i> Licencia
                 </label>
-                <g:textField name="licencia" id="licencia"
-                             class="form-control " maxlength="64"
-                             value="${cliente?.licencia}"/>
+                <g:textArea name="licencia" id="licencia"
+                            class="form-control" maxlength="64"
+                            value="${cliente?.licencia}" style="resize: none"/>
             </div>
         </div>
+%{--        <div class="row g-3 mb-3">--}%
+%{--            <div class="col-md-6">--}%
+%{--                <label for="fechaDesde" class="form-label fw-semibold text-secondary">--}%
+%{--                    <i class="bi bi-calendar-event me-1"></i> Fecha de inicio--}%
+%{--                </label>--}%
+%{--                <input type="text" name="fechaDesde" id="fechaDesde"--}%
+%{--                       class="form-control datepicker"--}%
+%{--                       placeholder="dd/mm/aaaa"--}%
+%{--                       autocomplete="off"--}%
+%{--                       value="${cliente?.fechaDesde ? cliente.fechaDesde : ''}"/>--}%
+%{--            </div>--}%
+%{--            <div class="col-md-6">--}%
+%{--                <label for="fechaHasta" class="form-label fw-semibold text-secondary">--}%
+%{--                    <i class="bi bi-calendar-check me-1"></i> Fecha de fin--}%
+%{--                </label>--}%
+%{--                <input type="text" name="fechaHasta" id="fechaHasta"--}%
+%{--                       class="form-control datepicker"--}%
+%{--                       placeholder="dd/mm/aaaa"--}%
+%{--                       autocomplete="off"--}%
+%{--                       value="${cliente?.fechaHasta ? cliente.fechaHasta : ''}"/>--}%
+%{--            </div>--}%
+%{--        </div>--}%
         <div class="row g-3 mb-3">
             <div class="col-md-6">
                 <label for="fechaDesde" class="form-label fw-semibold text-secondary">
-                    <i class="bi bi-calendar-event me-1"></i> Fecha de inicio
+                    <i class="bi bi-calendar-event me-1"></i> Fecha desde
                 </label>
-                <input type="text" name="fechaDesde" id="fechaDesde"
-                       class="form-control datepicker"
-                       placeholder="dd/mm/yyyy"
-                       autocomplete="off"
-                       value="${cliente?.fechaDesde ? cliente.fechaDesde : ''}"/>
+                <input type="date"
+                       name="fechaDesde"
+                       id="fechaDesde"
+                       class="form-control"
+                       value="${cliente?.fechaDesde ? cliente.fechaDesde.toLocalDateTime().toLocalDate().format(java.time.format.DateTimeFormatter.ofPattern('yyyy-MM-dd')) : ''}"
+                />
+
             </div>
             <div class="col-md-6">
                 <label for="fechaHasta" class="form-label fw-semibold text-secondary">
-                    <i class="bi bi-calendar-check me-1"></i> Fecha de fin
+                    <i class="bi bi-calendar-check me-1"></i> Fecha hasta
                 </label>
-                <input type="text" name="fechaHasta" id="fechaHasta"
-                       class="form-control datepicker"
-                       placeholder="dd/mm/yyyy"
-                       autocomplete="off"
-                       value="${cliente?.fechaHasta ? cliente.fechaHasta : ''}"/>
+                <input type="date"
+                       name="fechaHasta"
+                       id="fechaHasta"
+                       class="form-control"
+                       value="${cliente?.fechaHasta ? cliente.fechaHasta.toLocalDateTime().toLocalDate().format(java.time.format.DateTimeFormatter.ofPattern('yyyy-MM-dd')) : ''}" />
             </div>
         </div>
     </g:form>
 </div>
 
 <script type="text/javascript">
-
-    $(function() {
-        new Litepicker({
-            element: document.getElementById('fechaDesde'),
-            format: 'DD/MM/YYYY',
-            lang: 'es-ES',
-            singleMode: true,
-            autoApply: true,
-            buttonText: {
-                previousMonth: '←',
-                nextMonth: '→'
-            }
-        });
-        new Litepicker({
-            element: document.getElementById('fechaHasta'),
-            format: 'DD/MM/YYYY',
-            lang: 'es-ES',
-            singleMode: true,
-            autoApply: true,
-            buttonText: {
-                previousMonth: '←',
-                nextMonth: '→'
-            }
-        });
-    });
 
     $(function() {
         $('#enabledSwitch').on('change', function() {
