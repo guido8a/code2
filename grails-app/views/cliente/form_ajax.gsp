@@ -41,12 +41,12 @@
                 </label>
                 <div class="form-check form-switch">
                     <g:checkBox name="enabled" value="${cliente?.activo}"
-                                checked="${cliente?.activo == 'A'}"
+                                checked="${cliente?.activo == 'S'}"
                                 class="form-check-input"
                                 id="enabledSwitch"/>
                     <label class="form-check-label" for="enabledSwitch">
                         <span id="estadoTexto">
-                            ${cliente?.activo == 'A' ? 'ACTIVO' : 'INACTIVO'}
+                            ${cliente?.activo == 'S' ? 'ACTIVO' : 'INACTIVO'}
                         </span>
                     </label>
                 </div>
@@ -82,28 +82,6 @@
                             value="${cliente?.licencia}" style="resize: none"/>
             </div>
         </div>
-%{--        <div class="row g-3 mb-3">--}%
-%{--            <div class="col-md-6">--}%
-%{--                <label for="fechaDesde" class="form-label fw-semibold text-secondary">--}%
-%{--                    <i class="bi bi-calendar-event me-1"></i> Fecha de inicio--}%
-%{--                </label>--}%
-%{--                <input type="text" name="fechaDesde" id="fechaDesde"--}%
-%{--                       class="form-control datepicker"--}%
-%{--                       placeholder="dd/mm/aaaa"--}%
-%{--                       autocomplete="off"--}%
-%{--                       value="${cliente?.fechaDesde ? cliente.fechaDesde : ''}"/>--}%
-%{--            </div>--}%
-%{--            <div class="col-md-6">--}%
-%{--                <label for="fechaHasta" class="form-label fw-semibold text-secondary">--}%
-%{--                    <i class="bi bi-calendar-check me-1"></i> Fecha de fin--}%
-%{--                </label>--}%
-%{--                <input type="text" name="fechaHasta" id="fechaHasta"--}%
-%{--                       class="form-control datepicker"--}%
-%{--                       placeholder="dd/mm/aaaa"--}%
-%{--                       autocomplete="off"--}%
-%{--                       value="${cliente?.fechaHasta ? cliente.fechaHasta : ''}"/>--}%
-%{--            </div>--}%
-%{--        </div>--}%
         <div class="row g-3 mb-3">
             <div class="col-md-6">
                 <label for="fechaDesde" class="form-label fw-semibold text-secondary">
@@ -115,7 +93,6 @@
                        class="form-control"
                        value="${cliente?.fechaDesde ? cliente.fechaDesde.toLocalDateTime().toLocalDate().format(java.time.format.DateTimeFormatter.ofPattern('yyyy-MM-dd')) : ''}"
                 />
-
             </div>
             <div class="col-md-6">
                 <label for="fechaHasta" class="form-label fw-semibold text-secondary">

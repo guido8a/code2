@@ -21,7 +21,7 @@
                     <td class="text-muted"><g:formatDate date="${cliente?.fechaDesde}" format="dd-MM-yyyy"/></td>
                     <td class="text-muted"><g:formatDate date="${cliente?.fechaHasta}" format="dd-MM-yyyy"/></td>
                     <td style="text-align: center">
-                        <g:if test="${cliente?.activo == 'A'}">
+                        <g:if test="${cliente?.activo == 'S'}">
                             <span class="badge bg-success bg-opacity-10 text-success border border-success">
                                 ACTIVO
                             </span>
