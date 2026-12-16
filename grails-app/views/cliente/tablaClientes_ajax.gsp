@@ -34,10 +34,10 @@
                     </td>
                     <td class="text-center">
                         <div class="btn-group btn-group-sm" role="group">
-                            <button type="button" class="btn btn-primary"
-                                    onclick="verCliente(${cliente.id}, '${cliente?.nombre}')" title="Ver">
-                                <i class="fa fa-search"></i>
-                            </button>
+%{--                            <button type="button" class="btn btn-primary"--}%
+%{--                                    onclick="verCliente(${cliente.id}, '${cliente?.nombre}')" title="Ver">--}%
+%{--                                <i class="fa fa-search"></i>--}%
+%{--                            </button>--}%
                             <button type="button" class="btn btn-success"
                                     onclick="editarCliente(${cliente.id}, '${cliente?.nombre}')" title="Editar">
                                 <i class="fa fa-edit"></i>
