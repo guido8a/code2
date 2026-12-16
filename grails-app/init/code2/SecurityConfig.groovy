@@ -113,18 +113,6 @@ class SecurityConfig {
                                     return
                                 }
 
-//                                // 2. Verificar si hay SavedRequest (si vino de /descargas sin login)
-//                                def requestCache = new HttpSessionRequestCache()
-//                                SavedRequest savedRequest = requestCache.getRequest(request, response)
-//                                if (savedRequest) {
-//                                    String targetUrl = savedRequest.getRedirectUrl()
-//                                    if (targetUrl && !targetUrl.contains('/perfil')) {
-//                                        request.session.setAttribute("perfilActivo", perfiles[0])
-//                                        response.sendRedirect(targetUrl)
-//                                        return
-//                                    }
-//                                }
-
                                 // 3. Lógica normal: selección de perfil
                                 if (perfiles.size() > 1) {
                                     response.sendRedirect("/perfil")
