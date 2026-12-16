@@ -2,10 +2,12 @@ package code2
 
 import org.springframework.security.authentication.AnonymousAuthenticationToken
 import org.springframework.security.core.context.SecurityContextHolder
+import jakarta.servlet.http.Cookie
 
 class LoginController {
 
     def index() {
+        println("params index" + params)
         def auth = SecurityContextHolder.context.authentication
 
         // Si está autenticado Y NO es anónimo → redirige al inicio
@@ -13,6 +15,14 @@ class LoginController {
             redirect(uri: '/')
             return
         }
+
+        // Guardar el redirect en una cookie
+        if (params.redirect) {
+        Cookie cookie = new Cookie('redirectAfterLogin', URLEncoder.encode(params.redirect, 'UTF-8'))
+        cookie.setMaxAge(300)   // 5 minutos
+        cookie.setPath('/')
+        response.addCookie(cookie)
+    }
 
         [params: params]
     }

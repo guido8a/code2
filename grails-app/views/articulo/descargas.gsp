@@ -10,7 +10,11 @@
     <div class="container px-5 my-5">
         <div class="text-center mb-5">
             <h1 class="fw-bolder">Descargas</h1>
-            <p class="lead fw-normal text-muted mb-0"></p>
+            <sec:ifNotLoggedIn>
+                <a class="btn btn-primary" href="${createLink(controller: 'login', action: 'index', params: [redirect: '/articulo/descargas'])}">
+                    <i class="bi bi-box-arrow-in-right me-1"></i> Iniciar sesión
+                </a>
+            </sec:ifNotLoggedIn>
         </div>
         <div class="row gx-5 justify-content-center">
             <g:if test="${descargas.size() > 0}">
@@ -41,10 +45,12 @@
                                     </div>
                                 </div>
                                 <div class="mt-auto">
-                                    <button type="button" class="btn btn-primary w-100"
-                                            onclick="descargarArchivo(${articulo.id})" title="Descargar">
-                                        <i class="bi bi-download me-2"></i> Descargar
-                                    </button>
+                                    <sec:ifLoggedIn>
+                                        <button type="button" class="btn btn-primary w-100"
+                                                onclick="descargarArchivo(${articulo.id})" title="Descargar">
+                                            <i class="bi bi-download me-2"></i> Descargar
+                                        </button>
+                                    </sec:ifLoggedIn>
                                 </div>
                             </div>
                         </div>

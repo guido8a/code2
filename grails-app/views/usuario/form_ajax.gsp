@@ -68,7 +68,7 @@
                     <i class="bi bi-pass me-1"></i> Password
                 </label>
                 <input type="password" class="form-control" id="password" name="password" minlength="6"
-                       required minlength="6" value="${usuario?.password}"/>
+                       required value="${usuario?.password}"/>
             </div>
         </div>
         <div class="row g-3 mb-3">
