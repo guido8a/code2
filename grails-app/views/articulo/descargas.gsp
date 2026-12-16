@@ -11,7 +11,12 @@
         <div class="text-center mb-5">
             <h1 class="fw-bolder">Descargas</h1>
             <sec:ifNotLoggedIn>
-                <a class="btn btn-primary" href="${createLink(controller: 'login', action: 'index', params: [redirect: '/articulo/descargas'])}">
+                <p class="lead fw-normal text-muted mb-0">Para ingresar a las descargas por favor inicie sesión en el sistema</p>
+%{--                <button type="button" class="btn btn-primary w-20"--}%
+%{--                        onclick="" title="Ingresar">--}%
+%{--                    <i class="bi bi-download me-2"></i> Ingresar--}%
+%{--                </button>--}%
+                <a class="btn btn-primary w-20" href="${createLink(uri: '/login')}">
                     <i class="bi bi-box-arrow-in-right me-1"></i> Iniciar sesión
                 </a>
             </sec:ifNotLoggedIn>

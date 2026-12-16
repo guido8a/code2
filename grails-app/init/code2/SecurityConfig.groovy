@@ -83,28 +83,6 @@ class SecurityConfig {
                             .anyRequest().authenticated()
 
                 }
-//                .formLogin { form ->
-//                    form
-//                            .loginPage('/login')
-//                            .loginProcessingUrl('/login')
-//                            .successHandler { request, response, authentication ->
-//                                // Redirigir a selección de perfil si tiene varios
-//                                def perfiles = authentication.authorities.collect { it.authority }
-//                                println("--- perfiles " + perfiles)
-//                                if (perfiles.size() > 1) {
-//                                    response.sendRedirect("/perfil")
-//                                } else {
-//                                    request.session.setAttribute("perfilActivo", perfiles[0])
-//                                    response.sendRedirect("/")
-//                                }
-//                            }
-//
-//                            .failureUrl('/login?error=true')
-//                            .usernameParameter('username')
-//                            .passwordParameter('password')
-//                            .permitAll()
-//                }
-// ...
 
                 .formLogin { form ->
                     form
@@ -112,11 +90,6 @@ class SecurityConfig {
                             .loginProcessingUrl('/login')
                             .successHandler { request, response, authentication ->
                                 def perfiles = authentication.authorities.collect { it.authority }
-
-//                                // 1. Leer el parámetro 'redirect' (si viene del botón)
-//                                String redirectUrl = request.getParameter('redirect')
-//                                println ">>> redirectUrl: ${redirectUrl}"   // ← AÑADIR LOG
-
                                 // Leer redirect de la cookie
                                 String redirectUrl = null
                                 request.cookies?.each { cookie ->
@@ -125,7 +98,7 @@ class SecurityConfig {
                                     }
                                 }
 
-                                println(">>> redirectUrl (cookie): ${redirectUrl}")
+//                                println(">>> redirectUrl (cookie): ${redirectUrl}")
 
                                 // Limpiar la cookie
                                 Cookie cookie = new Cookie('redirectAfterLogin', '')
