@@ -42,7 +42,7 @@
                                              alt="Logo" />
                                         <div class="small">
                                             <div class="fw-bold">Nuestros clientes:</div>
-                                            <div class="text-muted">Prefectura de Pichincha</div>
+                                            <div class="text-muted">${articulo?.cliente ?: ''}</div>
                                         </div>
                                     </div>
                                 </div>

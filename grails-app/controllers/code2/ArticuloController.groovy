@@ -332,6 +332,12 @@ class ArticuloController {
         }
     }
 
+    def online(){
+        def seccion = Seccion.get(5)
+        def sistemas = Articulo.findAllBySeccion(seccion).sort{it.titulo}
+        return [sistemas: sistemas]
+    }
+
 }
 
 

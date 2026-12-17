@@ -15,6 +15,7 @@ class Articulo {
     String destacado
     String cliente
     String archivo
+    String url
 
     static mapping = {
         table 'artc'
@@ -37,6 +38,7 @@ class Articulo {
             destacado       column: 'artcdstc'
             cliente         column: 'artcclnt'
             archivo         column: 'artcarch'
+            url             column: 'artc_url'
         }
     }
     static constraints = {
@@ -50,6 +52,7 @@ class Articulo {
         destacado(blank:true, nullable: true, size: 0..1)
         cliente(blank:true, nullable: true, size: 0..1024)
         archivo(blank:true, nullable: true, size: 0..255)
+        url(blank:true, nullable: true, size: 0..2048)
     }
 
 

@@ -79,6 +79,9 @@
                         </g:each>
                     </ul>
                 </li>
+                <li class="nav-item">
+                    <g:link class="nav-link" controller="articulo" action="online" ><i class="fa fa-rss"></i> Sistemas en Línea</g:link>
+                </li>
                 <sec:ifLoggedIn>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="navbarUser" role="button"
