@@ -62,7 +62,7 @@
                     <header class="mb-4">
                         <!-- Post title-->
                         <h1 class="fw-bolder mb-1">${articulo?.titulo}</h1>
-%{--                        <a class="badge bg-secondary text-decoration-none link-light" href="#">Sistema Web</a>--}%
+                        %{--                        <a class="badge bg-secondary text-decoration-none link-light" href="#">Sistema Web</a>--}%
                         <a class="badge bg-info text-decoration-none link-light" href="#">Sistema Web</a>
                     </header>
 
@@ -139,9 +139,14 @@
                             <!-- Comment with nested comments-->
                             <div class="d-flex mb-4">
                                 <!-- Parent comment-->
-                                <div class="flex-shrink-0"><img class="rounded-circle" src="https://dummyimage.com/50x50/ced4da/6c757d.jpg" alt="..." /></div>
+                                <div class="flex-shrink-0">
+                                    <img class="rounded-circle"
+                                         style="height: 40px;"
+                                         src="${createLink(controller: 'imagen', action: 'mostrarImagen', params: [ruta: "articulo_2/${code2.Imagen.findByArticuloAndOrden(code2.Articulo.get(2), 1)?.nombre}"])}"
+                                         alt="Logo" />
+                                </div>
                                 <div class="ms-3">
-                                    <div class="fw-bold">Nuestros clientes usando el sistema:</div>
+                                    <div class="fw-bold">Nuestros clientes:</div>
                                     ${articulo?.cliente}
                                 </div>
                             </div>
