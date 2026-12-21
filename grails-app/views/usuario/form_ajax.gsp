@@ -25,7 +25,7 @@
 </style>
 
 <div class="container-fluid px-3 py-2">
-    <g:form name="frmUsuario" role="form" action="save_ajax" method="POST">
+    <g:form name="frmUsuario" role="form" action="save_ajax" method="POST" autocomplete="off">
         <g:hiddenField name="id" value="${usuario?.id}"/>
         <div class="row g-3 mb-3">
             <div class="col-md-8">
@@ -34,7 +34,7 @@
                 </label>
                 <g:textField name="nombre" id="nombre"
                              class="form-control required" maxlength="100" minlength="3"
-                             value="${usuario?.nombre}"/>
+                             value="${usuario?.nombre ?: ''}"/>
             </div>
             <div class="col-md-4">
                 <label class="form-label fw-semibold text-secondary">
@@ -59,7 +59,7 @@
                 </label>
                 <g:textField name="username" id="username"
                              class="form-control required" maxlength="50" minlength="3"
-                             value="${usuario?.username}"/>
+                             value="${usuario?.username ?: ''}"/>
             </div>
         </div>
         <div class="row g-3 mb-3">
@@ -67,8 +67,15 @@
                 <label for="password" class="form-label fw-semibold text-secondary">
                     <i class="bi bi-pass me-1"></i> Password
                 </label>
-                <input type="password" class="form-control" id="password" name="password" minlength="6"
-                       required value="${usuario?.password}"/>
+%{--                <input type="password" class="form-control" id="password" name="password" minlength="6"--}%
+%{--                       required value="${usuario?.password}"/>--}%
+%{--                <g:passwordField type="password" class="form-control required" id="password" name="password" minlength="6"--}%
+%{--                       value="" placeholder="${usuario?.id ? 'Dejar en blanco para no cambiar' : 'Contraseña'}"/>--}%
+
+                <input type="password" class="form-control" id="password" name="password"
+                       minlength="6" value=""
+                       placeholder="${usuario?.id ? 'Dejar en blanco para no cambiar' : 'Contraseña'}"
+                       autocomplete="new-password"/>
             </div>
         </div>
         <div class="row g-3 mb-3">
@@ -85,6 +92,7 @@
 </div>
 
 <script type="text/javascript">
+
 
     $(function() {
         $('#enabledSwitch').on('change', function() {

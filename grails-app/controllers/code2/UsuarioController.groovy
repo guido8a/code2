@@ -40,10 +40,16 @@ class UsuarioController {
             render "no_El usuario '${params.username}' ya existe"
             return
         }
+        if(!params.password && !params.id){
+            render "no_Ingrese un password"
+            return
+        }
 
         if(params.id){
             usuario = Usuario.get(params.id)
-            usuario.password = params.password
+            if(params.password){
+                usuario.password = params.password
+            }
         }else{
             usuario = new Usuario()
             usuario.password =  new BCryptPasswordEncoder().encode(params.password)
