@@ -42,6 +42,7 @@ class SecurityConfig {
                                     '/articulo/producto_list',
                                     '/articulo/descargas',
                                     '/acerca',
+                                    '/articulo/online',
                                     '/articulo/ia/**',
                                     '/registro',
                                     '/perfil',
