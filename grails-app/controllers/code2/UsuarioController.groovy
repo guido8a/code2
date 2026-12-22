@@ -21,13 +21,14 @@ class UsuarioController {
 
     def form_ajax(){
         def usuario
+        def clientes = Cliente.list().sort{it.nombre}
 
         if(params.id){
             usuario = Usuario.get(params.id)
         }else{
             usuario = new Usuario()
         }
-        return [usuario: usuario]
+        return [usuario: usuario, clientes: clientes]
     }
 
     @Transactional
@@ -45,7 +46,7 @@ class UsuarioController {
             return
         }
 
-        if(params.confirmarPassword != params.password){
+        if(params.confirmarPassword.trim() != params.password.trim()){
             render "no_El password no coincide"
             return
         }
@@ -64,6 +65,7 @@ class UsuarioController {
         usuario.nombre = params.nombre
         usuario.email = params.email
         usuario.enabled = params.enabled
+        usuario.cliente = params.cliente ? Cliente.get(params.cliente) : null
 
         if(!usuario?.save(flush:true)){
             println("error al guardar el usuario " + usuario.errors)

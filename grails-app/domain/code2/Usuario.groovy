@@ -4,6 +4,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder
 
 class Usuario {
 
+    Cliente cliente
     String username
     String password
     String nombre
@@ -19,6 +20,7 @@ class Usuario {
     static hasMany = [perfiles: Perfil]
 
     static constraints = {
+        cliente(blank:true, nullable: true)
         username blank: false, unique: true, size: 3..50
         password blank: false, minSize: 6, maxSize: 255   // ← permite planos y encriptados
         nombre nullable: true, maxSize: 100
@@ -35,6 +37,7 @@ class Usuario {
 
         columns {
             id              column: 'usro__id'
+            cliente         column: 'clnt__id'
             username        column: 'usrouser'
             password        column: 'usropass'
             nombre          column: 'usronmbr'

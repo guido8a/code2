@@ -94,6 +94,14 @@
                              value="${usuario?.email}"/>
             </div>
         </div>
+        <div class="row g-3 mb-3">
+            <div class="col-md-12">
+                <label for="cliente" class="form-label fw-semibold text-secondary">
+                    <i class="bi bi-building me-1"></i> Cliente
+                </label>
+                <g:select name="cliente" from="${clientes}" optionKey="id" optionValue="nombre" value="${usuario?.cliente?.id}" class="form-control"/>
+            </div>
+        </div>
     </g:form>
 </div>
 
