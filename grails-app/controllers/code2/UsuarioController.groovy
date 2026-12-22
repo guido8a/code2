@@ -45,6 +45,11 @@ class UsuarioController {
             return
         }
 
+        if(params.confirmarPassword != params.password){
+            render "no_El password no coincide"
+            return
+        }
+
         if(params.id){
             usuario = Usuario.get(params.id)
             if(params.password){

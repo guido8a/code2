@@ -67,12 +67,18 @@
                 <label for="password" class="form-label fw-semibold text-secondary">
                     <i class="bi bi-pass me-1"></i> Password
                 </label>
-%{--                <input type="password" class="form-control" id="password" name="password" minlength="6"--}%
-%{--                       required value="${usuario?.password}"/>--}%
-%{--                <g:passwordField type="password" class="form-control required" id="password" name="password" minlength="6"--}%
-%{--                       value="" placeholder="${usuario?.id ? 'Dejar en blanco para no cambiar' : 'Contraseña'}"/>--}%
-
                 <input type="password" class="form-control" id="password" name="password"
+                       minlength="6" value=""
+                       placeholder="${usuario?.id ? 'Dejar en blanco para no cambiar' : 'Contraseña'}"
+                       autocomplete="new-password"/>
+            </div>
+        </div>
+        <div class="row g-3 mb-3">
+            <div class="col-md-12">
+                <label for="confirmarPassword" class="form-label fw-semibold text-secondary">
+                    <i class="bi bi-pass me-1"></i> Confirmar Password
+                </label>
+                <input type="password" class="form-control" id="confirmarPassword" name="confirmarPassword"
                        minlength="6" value=""
                        placeholder="${usuario?.id ? 'Dejar en blanco para no cambiar' : 'Contraseña'}"
                        autocomplete="new-password"/>
